@@ -1,0 +1,39 @@
+PHASE 01 · 입력 및 전처리1. Google Sheets Trigger
+새로운 행 감지
+
+2. Build Prompt
+입력 데이터 → AI 지시문
+
+
+PHASE 02 · 텍스트 생성 및 저장3. HTTP Request
+gpt-5-mini텍스트 콘텐츠 3종 생성
+
+4. Code in JavaScript
+AI 응답 분리 및 ID 연결Instagram
+
+
+Blog
+
+
+X
+
+
+
+
+
+5. Append or update row in sheet
+Content_Output에 텍스트 저장
+
+
+PHASE 03 · 이미지 생성 및 저장6. Generate Image
+gpt-image-2대표 이미지 생성
+Base64
+7. Convert to File
+Base64 → 이미지 파일
+Binary
+8. Upload file
+Google Drive 이미지 저장
+
+Google Drive 파일 ID
+PHASE 04 · 최종 결과 기록9. Update row in sheet
+기존 콘텐츠 행에 Image URL 추가

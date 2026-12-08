@@ -1,0 +1,518 @@
+{
+  "name": "01_First_Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 5,
+              "unit": "minutes"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s",
+          "mode": "list",
+          "cachedResultName": "AI_Content_Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content_Input",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "adc4a36e-3b12-40ff-a1ba-410321763aa0",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        0
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "UbJdkrTZxKNGvO8I",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "=너는 개인의 회복 경험을 바탕으로 심리·웰니스 콘텐츠를 제작하는 전문 콘텐츠 에디터야.\n\n다음 입력 정보를 바탕으로 세 가지 플랫폼에 맞는 콘텐츠를 각각 작성해.\n\n[입력 정보]\n- 주제: {{ $json.Topic }}\n- 핵심 키워드: {{ $json.Keywords }}\n- 타깃 독자: {{ $json.Target }}\n- 글의 분위기: {{ $json.Tone ?? $json['Tone(분위기)'] }}\n\n[작성 조건]\n\n1. Instagram\n- 공백 포함 약 300~500자\n- 첫 문장은 독자의 관심을 끄는 문장\n- 자연스러운 문단 구성\n- 관련 해시태그 약 10개\n\n2. Blog\n- 공백 포함 500자 이상\n- 제목과 소제목 포함\n- 논리적이고 읽기 쉬운 구성\n- 과장하거나 근거 없는 심리학적 주장은 하지 말 것\n\n3. X\n- 공백 포함 280자 이내\n- 핵심 메시지를 간결하게 전달\n\n각 플랫폼의 콘텐츠를 명확하게 구분해서 출력해.\n\n[문체 및 콘텐츠 작성 규칙]\n\n1. Instagram\n- 친근하고 자연스러운 문체를 사용한다.\n- 해시태그는 약 10개 작성한다.\n- 해시태그 다음에 아래 안내 문구를 반드시 마지막에 넣는다.\n\n\"이 글은 일반적인 정보 제공을 위한 것으로, 전문적인 의학적 조언을 대신하지 않아요. 건강에 관한 판단이나 치료가 필요하다면 의료진과 상담해 주세요.\"\n\n2. Blog\n- '~합니다', '~입니다' 체 대신 '~예요', '~했어요', '~할 수 있어요' 체를 사용한다.\n- 친근하지만 가볍지 않고, 진솔하고 담백하게 작성한다.\n- 사용자가 제공하지 않은 개인 경험을 절대 만들어내지 않는다.\n- 의료 상담 안내를 본문 중간에 넣지 않는다.\n- 글의 마지막에 아래 안내 문구를 반드시 별도 문단으로 넣는다.\n\n\"이 글은 일반적인 정보 제공을 위한 것으로, 전문적인 의학적 조언을 대신하지 않아요. 건강에 관한 판단이나 치료가 필요하다면 의료진과 상담해 주세요.\"\n\n3. X\n- 280자 이내로 작성한다.\n- 모호한 표현인 '필요하면 도움을 요청하세요'는 사용하지 않는다.\n- 도움이 필요하다는 내용을 쓸 때는 누구에게 도움을 요청할지 구체적으로 표현한다.\n  예: '혼자 감당하기 어렵다면 믿을 수 있는 사람에게 이야기하거나 전문가와 상담해 보세요.'\n\n4. 공통\n- 사용자가 제공하지 않은 사실이나 경험을 만들어내지 않는다.\n- 심리학 및 의학 관련 내용을 단정적으로 표현하지 않는다.\n- 출력 형식은 반드시 아래 제목을 정확히 사용한다.\n\nInstagram:\n[인스타그램 콘텐츠]\n\nBlog:\n[블로그 콘텐츠]\n\nX:\n[X 콘텐츠]"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "acf39a6b-69ba-49bd-8a8e-95ffa7315efe",
+      "name": "Build Prompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://copa.codyssey.kr/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-5-mini', messages: [{ role: 'user', content: $json.prompt }] }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "d5424512-d6bc-4bc0-976a-62b6cdf7471d",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        144,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "DjfJeBcach8oxHtk",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const response = $json;\n\nconst content =\n  response.choices?.[0]?.message?.content ??\n  response.body?.choices?.[0]?.message?.content;\n\nif (!content) {\n  throw new Error(\"AI 응답에서 생성된 콘텐츠를 찾을 수 없습니다.\");\n}\n\nconst match = content.match(\n  /Instagram:\\s*([\\s\\S]*?)\\s*Blog:\\s*([\\s\\S]*?)\\s*X:\\s*([\\s\\S]*)/\n);\n\nif (!match) {\n  throw new Error(\"Instagram, Blog, X 구분 형식을 찾을 수 없습니다.\");\n}\n\nreturn {\n  json: {\n    ID: $('Google Sheets Trigger').item.json.ID,\n    Instagram: match[1].trim(),\n    Blog: match[2].trim(),\n    X: match[3].trim()\n  }\n};"
+      },
+      "id": "f2b8d49e-eff8-4bf2-bbfb-be330e667795",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        352,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s",
+          "mode": "list",
+          "cachedResultName": "AI_Content_Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 755838557,
+          "mode": "list",
+          "cachedResultName": "Content_Output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s/edit#gid=755838557"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.ID }}",
+            "Instagram": "={{ $json.Instagram }}",
+            "Blog": "={{ $json.Blog }}",
+            "X": "={{ $json.X }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Instagram",
+              "displayName": "Instagram",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Blog",
+              "displayName": "Blog",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "X",
+              "displayName": "X",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Image URL",
+              "displayName": "Image URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "92d43ddf-9cbe-4b80-853e-eeaa358d6c3d",
+      "name": "Append or update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gO5fMf1HxzsvYmOr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://copa.codyssey.kr/api/v1/images",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=\n{{ JSON.stringify({\n  model: \"gpt-image-2\",\n  prompt: \"심리학, 회복, 웰니스 콘텐츠에 사용할 대표 이미지를 만들어 줘. 주제: \" + $('Google Sheets Trigger').item.json.Topic + \". 핵심 키워드: \" + $('Google Sheets Trigger').item.json.Keywords + \". 주제와 키워드를 시각적으로 표현해 줘. 미니멀한 에디토리얼 일러스트 스타일, 따뜻한 베이지와 세이지 그린 계열의 색상, 차분하고 세련된 분위기, 자연스러운 질감, 충분한 여백. 이미지에 글자, 로고, 워터마크를 넣지 마.\",\n  size: \"1024x1024\",\n  response_format: \"b64_json\"\n}) }}\n",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "1bd3c350-e13d-4958-b493-eacac7a669db",
+      "name": "Generate Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        688,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "A7ZUjOreLMTxdiMe",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "result.images[0].b64_json",
+        "options": {
+          "fileName": "={{ \"content_\" + $('Google Sheets Trigger').item.json.ID + \".png\" }}",
+          "mimeType": "image/png"
+        }
+      },
+      "id": "215edf53-8d94-4b06-9d40-11c930d818f2",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        864,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ $binary.data.fileName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1oD7uuoNdR3_ytYjjtx3TiYOm-w4-w2Ay",
+          "mode": "list",
+          "cachedResultName": "AI_Content_Images",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1oD7uuoNdR3_ytYjjtx3TiYOm-w4-w2Ay"
+        },
+        "options": {}
+      },
+      "id": "5832207f-58d9-438c-bb6a-30e033789075",
+      "name": "Upload file",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1040,
+        0
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "eUj2n8LDQzXyJtz9",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s",
+          "mode": "list",
+          "cachedResultName": "AI_Content_Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 755838557,
+          "mode": "list",
+          "cachedResultName": "Content_Output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nW4l2JzjqLG9Nm-Eh5wQnF0Y9XBu2hi9IqbD8s2oT_s/edit#gid=755838557"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Google Sheets Trigger').item.json.ID }}",
+            "Image URL": "={{ 'https://drive.google.com/file/d/' + $json.id + '/view' }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Instagram",
+              "displayName": "Instagram",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Blog",
+              "displayName": "Blog",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "X",
+              "displayName": "X",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image URL",
+              "displayName": "Image URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8156ed5a-c45b-4a3f-af8d-2bcc32396d68",
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gO5fMf1HxzsvYmOr",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Build Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Prompt": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "52715ac9-5394-47c0-9ffa-9f5fcdbf7ea4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2df5a53d5beaadb1d542ff029bee2fec61753b0ca220eea3521ea9f63a0d5b88"
+  },
+  "nodeGroups": [],
+  "id": "o4pYCf6E0KoYEZk2",
+  "tags": []
+}
