@@ -1,0 +1,34 @@
+	API 응답: {
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "'HIBI(히비)'의 브랜드 슬로건 **‘살아보듯, 여행하다’**의 감성을 담아, 외국인 여행객의 마음을 사로잡을 한국어 광고 문구 3가지를 제안해 드립니다.\n\n---\n\n### 1. \"관광지는 잠시 멈추"
+          },
+          {
+            "text": "고, 서울의 오늘을 걷다\"\n* **기획 의도:** 뻔한 관광지 투어에서 벗어나, 서울 사람들의 진짜 일상 속으로 스며드는 여행의 가치를 강조했습니다. \n* **타겟 공감 포인트:** '진짜 서울'을 경험하고 싶고, 현지인처럼 골목골목을 거닐고 싶어 하는 여행객의 로망을 자극합니다.\n\n### 2. \"여행자 대신 서울 사람으로 머무는 시간, HIBI\"\n* **기획 의도:** 며칠 동안의 짧은 방문일지라도, 그 안에서 깊이 있는 소속감과 일상의 여유를 느끼게 해준다는 브랜딩 메시지를 담았습니다.\n* **타겟 공감 포인트:** 이방인이 아닌 '그 도시의 일원'이 되는 듯한 특별한 체류 경험을 원하는 프리미엄 감성의 여행객에게 어필합니다.\n\n### 3. \"지도에는 없는 골목에서, 진짜 서울과 마주하다\"\n* **기획 의도:** 유명 가이드북에 나오지 않는 평범하지만 아름다운 서울의 일상적 공간(동네 카페, 시장, 산책로 등)을 발견하는 즐거움을 표현했습니다.\n* **타겟 공감 포인트:** 발길 닿는 대로 골목을 탐험하며 현지의 삶을 체감하고 싶어 하는 모험가적인 성향의 여행객에게 매력적으로 다가갑니다.",
+            "thoughtSignature": "EqQBCqEBAVjVB3ujbOAwHWZDthcnVsubuwUjUEcOkChwsNuOsiTpt6AViYz+byYHaA3WwG7wnuej8Neup6MiqvrfmiuZmV0GwxZKybR4nYpBYLGWYb/NDwUUon8+5wwkQMLwVPGh7DniYIlBrArkb5xakw+BfADBCiwr2ybtvGYk/DhIX/O4Siw0HUQVrmvQLiP58tCl4g1Piy0c0gMJsKnLExfAx8Y="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 53,
+    "candidatesTokenCount": 393,
+    "totalTokenCount": 446,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 53
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "qh4za7m4L-nkz7IP7ZGv8A4"
+}
